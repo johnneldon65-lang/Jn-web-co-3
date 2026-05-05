@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JN Web Co builds simple, affordable websites for local small businesses.">
+  <title>JN Web Co | Websites for Local Businesses</title>
+  <style>
+    /* Base styles and easy-to-edit brand colors */
+    :root {
+      --navy: #101828;
+      --charcoal: #344054;
+      --muted: #667085;
+      --line: #d9e2ef;
+      --soft: #f5f8fc;
+      --white: #ffffff;
+      --blue: #1769e0;
+      --blue-dark: #0d4fb2;
+      --blue-soft: #eaf2ff;
+      --green: #16a06d;
+      --shadow: 0 18px 44px rgba(16, 24, 40, 0.1);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    section {
+      scroll-margin-top: 92px;
+    }
+
+    .container {
+      width: min(1140px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 86px 0;
+    }
+
+    .section-soft {
+      background: var(--soft);
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 9px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--navy);
+      line-height: 1.12;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(42px, 7vw, 68px);
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .lead {
+      max-width: 690px;
+      font-size: 19px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 800;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(23, 105, 224, 0.18);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--blue-dark);
+      border: 1px solid var(--line);
+    }
+
+    .btn-wide {
+      width: 100%;
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 8px 28px rgba(16, 24, 40, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover,
+    .card.in-view {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: rgba(23, 105, 224, 0.28);
+    }
+
+    /* Header / Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(217, 226, 239, 0.9);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 21px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--charcoal);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0 70px;
+      background:
+        radial-gradient(circle at top right, rgba(23, 105, 224, 0.13), transparent 34%),
+        linear-gradient(180deg, #ffffff 0%, #f6f9fd 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--charcoal);
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(16, 24, 40, 0.05);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 470px;
+    }
+
+    .laptop {
+      position: absolute;
+      inset: 28px 0 auto auto;
+      width: min(520px, 100%);
+      overflow: hidden;
+      border: 10px solid #18233a;
+      border-radius: 26px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .mock-browser {
+      display: flex;
+      gap: 6px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #f0f4f9;
+    }
+
+    .mock-browser span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #9aa8bb;
+    }
+
+    .mock-site {
+      padding: 24px;
+    }
+
+    .mock-hero {
+      min-height: 130px;
+      display: grid;
+      align-content: end;
+      gap: 9px;
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(135deg, #1769e0, #0f2f65);
+    }
+
+    .mock-line {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .mock-line.short {
+      width: 55%;
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mock-card {
+      min-height: 92px;
+      border-radius: 16px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 12px;
+    }
+
+    .phone {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      width: 168px;
+      overflow: hidden;
+      border: 9px solid #18233a;
+      border-radius: 28px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .phone-screen {
+      min-height: 275px;
+      padding: 18px 14px;
+      background: var(--white);
+    }
+
+    .phone-chip {
+      width: 66px;
+      height: 8px;
+      margin: 0 auto 20px;
+      border-radius: 999px;
+      background: #d9e2ef;
+    }
+
+    .phone-block {
+      height: 52px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+    }
+
+    .phone-button {
+      height: 40px;
+      border-radius: 999px;
+      background: var(--blue);
+    }
+
+    .local-card {
+      position: absolute;
+      left: 4px;
+      bottom: 54px;
+      max-width: 250px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .local-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* Problem and Services Sections */
+    .problem-card,
+    .service-card,
+    .process-card {
+      padding: 26px;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 17px;
+      border-radius: 15px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .service-card:hover .icon {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    /* Pricing Section */
+    .pricing-grid {
+      align-items: stretch;
+    }
+
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--blue);
+      box-shadow: var(--shadow);
+      transform: translateY(-8px);
+    }
+
+    .price-breakdown {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .price-row {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--soft);
+    }
+
+    .price-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .price-value {
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .price-row.monthly {
+      background: var(--blue-soft);
+      border-color: rgba(23, 105, 224, 0.24);
+    }
+
+    .price-row.monthly .price-value {
+      color: var(--blue-dark);
+    }
+
+    .best-for {
+      min-height: 70px;
+      margin-bottom: 18px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0 26px;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 10px;
+      color: var(--charcoal);
+      font-weight: 700;
+    }
+
+    .feature-list li::before {
+      content: "\2713";
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .pricing-note {
+      margin: 30px 0 18px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--blue-soft);
+      color: var(--charcoal);
+      font-weight: 700;
+    }
+
+    /* Process Section */
+    .process-grid {
+      counter-reset: step;
+    }
+
+    .process-card::before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .about-copy {
+      padding: 36px;
+      border-radius: 28px;
+      background: var(--navy);
+    }
+
+    .about-copy h2,
+    .about-copy p {
+      color: var(--white);
+    }
+
+    .trust-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .trust-point {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+      font-weight: 900;
+    }
+
+    .check {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+    }
+
+    /* Get Started Multi-Step Form */
+    .form-shell {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-intro {
+      position: sticky;
+      top: 108px;
+      padding: 32px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .form-intro h2,
+    .form-intro p {
+      color: var(--white);
+    }
+
+    .form-intro p {
+      opacity: 0.84;
+    }
+
+    .progress-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 800;
+    }
+
+    .progress-step span {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+    }
+
+    .progress-step.active,
+    .progress-step.done {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+    }
+
+    .progress-step.done span,
+    .progress-step.active span {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .start-form {
+      padding: 32px;
+    }
+
+    .form-step {
+      display: none;
+    }
+
+    .form-step.active {
+      display: block;
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-title {
+      margin-bottom: 22px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .option-card {
+      position: relative;
+      display: block;
+      min-height: 92px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 17px;
+      background: var(--white);
+      color: var(--charcoal);
+      font-weight: 900;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option-card small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .option-card:has(input:checked) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.12);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label.field {
+      display: grid;
+      gap: 7px;
+      color: var(--charcoal);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--navy);
+      padding: 13px 14px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 3px solid rgba(23, 105, 224, 0.16);
+      border-color: var(--blue);
+    }
+
+    .form-error {
+      display: none;
+      margin-top: 18px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #fff1f2;
+      color: #be123c;
+      font-weight: 800;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .summary-box {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--soft);
+    }
+
+    .summary-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .summary-item strong {
+      color: var(--navy);
+    }
+
+    .success-message {
+      display: none;
+      padding: 24px;
+      border-radius: 20px;
+      background: #ecfdf3;
+      color: #067647;
+      font-weight: 900;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    /* FAQ Section */
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.05);
+    }
+
+    summary {
+      color: var(--navy);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    details p {
+      margin-top: 12px;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      padding: 78px 0;
+      background: linear-gradient(135deg, var(--navy), #133c7b);
+      text-align: center;
+    }
+
+    .final-cta h2,
+    .final-cta p {
+      color: var(--white);
+    }
+
+    .final-cta p {
+      max-width: 620px;
+      margin: 0 auto 24px;
+      opacity: 0.86;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 50px 0 28px;
+      background: #0b1220;
+      color: var(--white);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .site-footer h3,
+    .site-footer strong,
+    .site-footer a {
+      color: var(--white);
+    }
+
+    .site-footer p,
+    .site-footer li {
+      color: #c9d4e5;
+      font-size: 14px;
+    }
+
+    .footer-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+      list-style: none;
+    }
+
+    .copyright {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #c9d4e5;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .grid-3,
+      .pricing-grid,
+      .about-grid,
+      .form-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 430px;
+      }
+
+      .form-intro {
+        position: static;
+      }
+
+      .progress-list {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .progress-step {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 28px, 1140px);
+      }
+
+      .section {
+        padding: 62px 0;
+      }
+
+      .nav {
+        min-height: 72px;
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        width: 100%;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+        padding: 0 0 16px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links a,
+      .nav-links .btn {
+        justify-content: center;
+        width: 100%;
+        padding: 12px;
+      }
+
+      .hero {
+        padding: 60px 0 48px;
+      }
+
+      .hero-visual {
+        min-height: 395px;
+      }
+
+      .laptop {
+        position: relative;
+        inset: auto;
+        width: 100%;
+      }
+
+      .phone {
+        right: 8px;
+        bottom: -18px;
+        width: 138px;
+      }
+
+      .phone-screen {
+        min-height: 220px;
+      }
+
+      .local-card {
+        left: 10px;
+        bottom: 18px;
+        max-width: 210px;
+      }
+
+      .option-grid,
+      .field-grid,
+      .grid-4,
+      .footer-grid,
+      .progress-list {
+        grid-template-columns: 1fr;
+      }
+
+      .start-form,
+      .form-intro,
+      .about-copy,
+      .price-card {
+        padding: 24px;
+      }
+
+      .form-actions {
+        flex-direction: column-reverse;
+      }
+
+      .summary-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="JN Web Co home">
+        <span class="logo-mark">JN</span>
+        <span>JN Web Co</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#get-started">Get Started</a>
+        <a class="btn btn-primary" href="#get-started">Get Your Website</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Websites for local service businesses</p>
+          <h1>Simple Websites for Local Businesses That Need More Calls</h1>
+          <p class="lead">We build clean, affordable websites for small businesses that want to look professional, get found online, and make it easy for customers to call.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#get-started">Get Started</a>
+            <a class="btn btn-light" href="#pricing">View Pricing</a>
+          </div>
+          <div class="trust-badges" aria-label="JN Web Co trust badges">
+            <span class="trust-badge"><span class="dot"></span>Built for Small Businesses</span>
+            <span class="trust-badge"><span class="dot"></span>Mobile-Friendly</span>
+            <span class="trust-badge"><span class="dot"></span>Fast Turnaround</span>
+            <span class="trust-badge"><span class="dot"></span>Simple Pricing</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Website mockups for local businesses">
+          <div class="laptop">
+            <div class="mock-browser"><span></span><span></span><span></span></div>
+            <div class="mock-site">
+              <div class="mock-hero">
+                <div class="mock-line"></div>
+                <div class="mock-line short"></div>
+              </div>
+              <div class="mock-grid">
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-chip"></div>
+              <div class="phone-block"></div>
+              <div class="phone-block"></div>
+              <div class="phone-button"></div>
+            </div>
+          </div>
+          <div class="local-card">
+            <strong>Built for calls, forms, and trust.</strong>
+            <p>Clear pages that help real customers take action.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section section-soft" id="problem">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The Problem</p>
+          <h2>Customers Are Searching Before They Call</h2>
+          <p class="lead">If your business only has Facebook, outdated listings, or no website at all, customers may choose a competitor that looks more professional online.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card problem-card">
+            <div class="icon">!</div>
+            <h3>No Website = Less Trust</h3>
+            <p>People want to know you are real, local, and ready to help before they pick up the phone.</p>
+          </article>
+          <article class="card problem-card">
+            <div class="icon">?</div>
+            <h3>Hard to Find = Missed Calls</h3>
+            <p>A clear website gives customers one place to find your services, hours, phone number, and location.</p>
+          </article>
+          <article class="card problem-card">
+            <div class="icon">i</div>
+            <h3>Outdated Info = Lost Customers</h3>
+            <p>Wrong numbers, old photos, and thin profiles make good businesses look harder to trust.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2>What We Build</h2>
+          <p class="lead">Everything is designed to be simple for business owners and useful for customers who are ready to call.</p>
+        </div>
+        <div class="grid grid-4">
+          <article class="card service-card">
+            <div class="icon">1</div>
+            <h3>One-Page Business Websites</h3>
+            <p>A clean scrolling site with your services, trust points, and contact form.</p>
+          </article>
+          <article class="card service-card">
+            <div class="icon">4</div>
+            <h3>Multi-Page Websites</h3>
+            <p>Home, About, Services, Gallery, and Contact pages for a fuller presence.</p>
+          </article>
+          <article class="card service-card">
+            <div class="icon">R</div>
+            <h3>Website Redesigns</h3>
+            <p>Refresh an old website so it feels modern, clear, and easier to use.</p>
+          </article>
+          <article class="card service-card">
+            <div class="icon">S</div>
+            <h3>Service Pages</h3>
+            <p>Pages that explain what you do and help customers understand when to call.</p>
+          </article>
+          <article class="card service-card">
+            <div class="icon">@</div>
+            <h3>Contact Forms</h3>
+            <p>Simple forms that collect name, phone, service needed, and message.</p>
+          </article>
+          <article class="card service-card">
+            <div class="icon">H</div>
+            <h3>Hosting &amp; Website Care</h3>
+            <p>Help keeping your site online, updated, and easier to maintain.</p>
+          </article>
+          <article class="card service-card">
+            <div class="icon">G</div>
+            <h3>Google Maps / Reviews Setup</h3>
+            <p>Make your location and reputation easier for customers to see.</p>
+          </article>
+          <article class="card service-card">
+            <div class="icon">SEO</div>
+            <h3>Basic SEO Setup</h3>
+            <p>Helpful page titles, descriptions, structure, and local search basics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section section-soft" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2>Simple Pricing, No Confusing Agency Stuff</h2>
+          <p class="lead">Pick the package that sounds closest. We will confirm scope before anything starts.</p>
+        </div>
+        <div class="grid grid-3 pricing-grid">
+          <article class="card price-card">
+            <h3>Starter Site</h3>
+            <div class="price-breakdown" aria-label="Starter Site pricing">
+              <div class="price-row">
+                <span class="price-label">Setup Cost</span>
+                <span class="price-value">Starting at $500</span>
+              </div>
+              <div class="price-row monthly">
+                <span class="price-label">Monthly Upkeep</span>
+                <span class="price-value">$150/month</span>
+              </div>
+            </div>
+            <p class="best-for">Best for small businesses that need a simple online presence.</p>
+            <ul class="feature-list">
+              <li>1-page website</li>
+              <li>Services section</li>
+              <li>Click-to-call button</li>
+              <li>Contact form</li>
+              <li>Mobile-friendly design</li>
+              <li>Basic SEO setup</li>
+              <li>Basic hosting support</li>
+              <li>Small text/photo updates</li>
+            </ul>
+            <a class="btn btn-light btn-wide" href="#get-started">Choose Starter</a>
+          </article>
+          <article class="card price-card featured">
+            <h3>Business Site</h3>
+            <div class="price-breakdown" aria-label="Business Site pricing">
+              <div class="price-row">
+                <span class="price-label">Setup Cost</span>
+                <span class="price-value">Starting at $850</span>
+              </div>
+              <div class="price-row monthly">
+                <span class="price-label">Monthly Upkeep</span>
+                <span class="price-value">$225/month</span>
+              </div>
+            </div>
+            <p class="best-for">Best for businesses that want a more complete website and regular support.</p>
+            <ul class="feature-list">
+              <li>3-5 pages</li>
+              <li>Home, About, Services, Gallery, Contact</li>
+              <li>Contact form</li>
+              <li>Google Maps</li>
+              <li>Mobile-friendly design</li>
+              <li>Basic SEO setup</li>
+              <li>1 revision round</li>
+              <li>Monthly small updates</li>
+              <li>Hosting support</li>
+              <li>Contact form monitoring</li>
+            </ul>
+            <a class="btn btn-primary btn-wide" href="#get-started">Choose Business</a>
+          </article>
+          <article class="card price-card">
+            <h3>Website + Care</h3>
+            <div class="price-breakdown" aria-label="Website + Care pricing">
+              <div class="price-row">
+                <span class="price-label">Setup Cost</span>
+                <span class="price-value">Starting at $1,100</span>
+              </div>
+              <div class="price-row monthly">
+                <span class="price-label">Monthly Upkeep</span>
+                <span class="price-value">$300/month</span>
+              </div>
+            </div>
+            <p class="best-for">Best for businesses that want the website handled for them every month.</p>
+            <ul class="feature-list">
+              <li>Full business website</li>
+              <li>Hosting help</li>
+              <li>Monthly updates</li>
+              <li>Basic security/backup support</li>
+              <li>Contact form monitoring</li>
+              <li>Ongoing support</li>
+              <li>Small content changes</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="btn btn-light btn-wide" href="#get-started">Choose Care Plan</a>
+          </article>
+        </div>
+        <p class="pricing-note">Setup cost covers the initial website build. Monthly upkeep covers hosting support, basic updates, small changes, and keeping the website running smoothly. Final pricing may vary depending on project size, content, photos, and features.</p>
+        <a class="btn btn-primary" href="#get-started">Start My Website</a>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section section-soft" id="process">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Process</p>
+          <h2>How It Works</h2>
+          <p class="lead">The process is plain English from start to finish.</p>
+        </div>
+        <div class="grid grid-4 process-grid">
+          <article class="card process-card">
+            <h3>Tell Us About Your Business</h3>
+            <p>Share what you do, who you serve, and what customers need to know.</p>
+          </article>
+          <article class="card process-card">
+            <h3>We Build a Website Preview</h3>
+            <p>You get a clear first version that shows the structure, style, and message.</p>
+          </article>
+          <article class="card process-card">
+            <h3>You Review and Request Changes</h3>
+            <p>We make practical adjustments so the site fits your business.</p>
+          </article>
+          <article class="card process-card">
+            <h3>Your Website Goes Live</h3>
+            <p>Once approved, we help get your website ready for customers to find.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">About</p>
+          <h2>Built for Main Street Businesses</h2>
+          <p>JN Web Co helps local small businesses get professional websites without agency confusion, giant prices, or tech headaches. We focus on simple websites that make the business look legit and help customers take action.</p>
+        </div>
+        <div class="trust-list">
+          <div class="trust-point"><span class="check">&check;</span> Clear Communication</div>
+          <div class="trust-point"><span class="check">&check;</span> Affordable Website Packages</div>
+          <div class="trust-point"><span class="check">&check;</span> Built to Get Calls and Leads</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Started Section -->
+    <section class="section section-soft" id="get-started">
+      <div class="container form-shell">
+        <aside class="card form-intro">
+          <p class="eyebrow">Get Started</p>
+          <h2>Tell us what kind of website you need.</h2>
+          <p>This quick form helps us understand your business, your goals, and what kind of website package might fit.</p>
+          <div class="progress-list" id="progressList" aria-label="Form progress"></div>
+        </aside>
+
+        <form class="card start-form" id="startForm" novalidate>
+          <div class="success-message" id="successMessage">Thanks! Your request has been received. We'll reach out soon to talk about your website.</div>
+
+          <div class="form-step active" data-step="0">
+            <div class="step-title">
+              <p class="eyebrow">Step 1</p>
+              <h2>Website Type</h2>
+            </div>
+            <div class="option-grid">
+              <label class="option-card"><input type="radio" name="websiteType" value="Starter One-Page Website" required>Starter One-Page Website<small>Simple, direct, and affordable.</small></label>
+              <label class="option-card"><input type="radio" name="websiteType" value="Multi-Page Business Website">Multi-Page Business Website<small>More room for services and trust.</small></label>
+              <label class="option-card"><input type="radio" name="websiteType" value="Website Redesign">Website Redesign<small>Refresh what you already have.</small></label>
+              <label class="option-card"><input type="radio" name="websiteType" value="Not Sure Yet">Not Sure Yet<small>We can help you choose.</small></label>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="1">
+            <div class="step-title">
+              <p class="eyebrow">Step 2</p>
+              <h2>Business Info</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">Business Name<input type="text" name="businessName" required></label>
+              <label class="field">Business Type<input type="text" name="businessType" placeholder="Plumber, roofer, salon, shop..." required></label>
+              <label class="field">Current Website, if any<input type="url" name="currentWebsite" placeholder="https://"></label>
+              <label class="field">City/State<input type="text" name="cityState" placeholder="Jonesboro, AR" required></label>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="2">
+            <div class="step-title">
+              <p class="eyebrow">Step 3</p>
+              <h2>Main Goal</h2>
+            </div>
+            <div class="option-grid">
+              <label class="option-card"><input type="radio" name="mainGoal" value="Get More Phone Calls" required>Get More Phone Calls</label>
+              <label class="option-card"><input type="radio" name="mainGoal" value="Get More Contact Forms">Get More Contact Forms</label>
+              <label class="option-card"><input type="radio" name="mainGoal" value="Look More Professional">Look More Professional</label>
+              <label class="option-card"><input type="radio" name="mainGoal" value="Replace Facebook as Main Online Presence">Replace Facebook as Main Online Presence</label>
+              <label class="option-card"><input type="radio" name="mainGoal" value="Improve Google Trust">Improve Google Trust</label>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="3">
+            <div class="step-title">
+              <p class="eyebrow">Step 4</p>
+              <h2>Services Needed</h2>
+            </div>
+            <div class="option-grid">
+              <label class="option-card"><input type="checkbox" name="servicesNeeded" value="Website Design">Website Design</label>
+              <label class="option-card"><input type="checkbox" name="servicesNeeded" value="Copywriting Help">Copywriting Help</label>
+              <label class="option-card"><input type="checkbox" name="servicesNeeded" value="Contact Form">Contact Form</label>
+              <label class="option-card"><input type="checkbox" name="servicesNeeded" value="Google Maps">Google Maps</label>
+              <label class="option-card"><input type="checkbox" name="servicesNeeded" value="Reviews Section">Reviews Section</label>
+              <label class="option-card"><input type="checkbox" name="servicesNeeded" value="Photo Gallery">Photo Gallery</label>
+              <label class="option-card"><input type="checkbox" name="servicesNeeded" value="Hosting / Monthly Care">Hosting / Monthly Care</label>
+              <label class="option-card"><input type="checkbox" name="servicesNeeded" value="Basic SEO">Basic SEO</label>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="4">
+            <div class="step-title">
+              <p class="eyebrow">Step 5</p>
+              <h2>Budget Range</h2>
+            </div>
+            <div class="option-grid">
+              <label class="option-card"><input type="radio" name="budgetRange" value="Under $500" required>Under $500</label>
+              <label class="option-card"><input type="radio" name="budgetRange" value="$500 - $850">$500 - $850</label>
+              <label class="option-card"><input type="radio" name="budgetRange" value="$850 - $1,500">$850 - $1,500</label>
+              <label class="option-card"><input type="radio" name="budgetRange" value="$2,000+">$2,000+</label>
+              <label class="option-card"><input type="radio" name="budgetRange" value="Not Sure Yet">Not Sure Yet</label>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="5">
+            <div class="step-title">
+              <p class="eyebrow">Step 6</p>
+              <h2>Timeline</h2>
+            </div>
+            <div class="option-grid">
+              <label class="option-card"><input type="radio" name="timeline" value="As soon as possible" required>As soon as possible</label>
+              <label class="option-card"><input type="radio" name="timeline" value="Within 2 weeks">Within 2 weeks</label>
+              <label class="option-card"><input type="radio" name="timeline" value="Within a month">Within a month</label>
+              <label class="option-card"><input type="radio" name="timeline" value="Just looking right now">Just looking right now</label>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="6">
+            <div class="step-title">
+              <p class="eyebrow">Step 7</p>
+              <h2>Contact Info</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">Name<input type="text" name="name" autocomplete="name" required></label>
+              <label class="field">Phone Number<input type="tel" name="phone" autocomplete="tel" required></label>
+              <label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
+              <label class="field">Best Time to Contact<input type="text" name="bestTime" placeholder="Morning, afternoon, evening"></label>
+            </div>
+            <label class="field" style="margin-top: 16px;">Message<textarea name="message" placeholder="Tell us anything helpful about your business or website." required></textarea></label>
+          </div>
+
+          <div class="form-step" data-step="7">
+            <div class="step-title">
+              <p class="eyebrow">Step 8</p>
+              <h2>Confirmation</h2>
+              <p>Review your answers, then submit your request.</p>
+            </div>
+            <div class="summary-box" id="summaryBox"></div>
+          </div>
+
+          <div class="form-error" id="formError">Please complete the required fields before moving forward.</div>
+          <div class="form-actions">
+            <button class="btn btn-light" type="button" id="backBtn">Back</button>
+            <button class="btn btn-primary" type="button" id="nextBtn">Next Step</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>How much does a website cost?</summary>
+            <p>Most simple business websites start with a setup cost around $500. Monthly upkeep usually ranges from $150 to $300 depending on the package and the level of support needed.</p>
+          </details>
+          <details>
+            <summary>Do I need to know anything about websites?</summary>
+            <p>No. We keep the process simple and help guide you through everything.</p>
+          </details>
+          <details>
+            <summary>Can you help write the words for my website?</summary>
+            <p>Yes. We can help write simple, professional website copy based on what your business does.</p>
+          </details>
+          <details>
+            <summary>Can customers call me from the website?</summary>
+            <p>Yes. We can add click-to-call buttons so mobile visitors can call fast.</p>
+          </details>
+          <details>
+            <summary>Do you offer monthly website care?</summary>
+            <p>Yes. We can help with hosting, small updates, and keeping the site running.</p>
+          </details>
+          <details>
+            <summary>How long does it take?</summary>
+            <p>Simple websites can usually be built quickly once we have your business info, photos, and services.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta">
+      <div class="container">
+        <h2>Ready to Look More Professional Online?</h2>
+        <p>Get a clean website that helps customers understand what you do and makes it easy for them to call.</p>
+        <a class="btn btn-light" href="#get-started">Get Started Today</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>JN Web Co</h3>
+          <p>Simple, professional websites for local small businesses that need more calls, forms, and trust.</p>
+        </div>
+        <div>
+          <strong>Quick Links</strong>
+          <ul class="footer-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#get-started">Get Started</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Services</strong>
+          <ul class="footer-list">
+            <li><a href="#services">One-Page Websites</a></li>
+            <li><a href="#services">Multi-Page Websites</a></li>
+            <li><a href="#services">Website Redesigns</a></li>
+            <li><a href="#services">Website Care</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Contact</strong>
+          <ul class="footer-list">
+            <li><a href="tel:8702735440">870-273-5440</a></li>
+            <li><a href="mailto:Jnwebco@gmail.com">Jnwebco@gmail.com</a></li>
+            <li>Jonesboro, AR</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">&copy; 2026 JN Web Co. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Subtle card animation when cards enter the viewport
+    const animatedCards = document.querySelectorAll(".card");
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+        }
+      });
+    }, { threshold: 0.18 });
+
+    animatedCards.forEach(function (card) {
+      observer.observe(card);
+    });
+
+    // Multi-step get-started form
+    const steps = Array.from(document.querySelectorAll(".form-step"));
+    const progressList = document.getElementById("progressList");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const formError = document.getElementById("formError");
+    const summaryBox = document.getElementById("summaryBox");
+    const startForm = document.getElementById("startForm");
+    const successMessage = document.getElementById("successMessage");
+    const stepLabels = ["Website Type", "Business Info", "Main Goal", "Services", "Budget", "Timeline", "Contact", "Confirm"];
+    let currentStep = 0;
+
+    /*
+      Static-site email setup:
+      1. Go to https://web3forms.com and create a free access key for jnwebco@gmail.com.
+      2. Replace the placeholder below with your Web3Forms access key.
+      3. Do not put your Gmail password here. Web3Forms handles delivery.
+      Note: Plain HTML sites cannot use private environment variables without a backend.
+    */
+    const WEB3FORMS_ACCESS_KEY = "89b0ef06-c96c-46fb-9cf2-7104fc2b2f97";
+    const CONTACT_FORM_ENDPOINT = "https://api.web3forms.com/submit";
+
+    function getFormData() {
+      const data = {};
+      const formData = new FormData(startForm);
+
+      formData.forEach(function (value, key) {
+        if (data[key]) {
+          data[key] = Array.isArray(data[key]) ? data[key].concat(value) : [data[key], value];
+        } else {
+          data[key] = value;
+        }
+      });
+
+      data.servicesNeeded = formData.getAll("servicesNeeded");
+      return data;
+    }
+
+    function renderProgress() {
+      progressList.innerHTML = stepLabels.map(function (label, index) {
+        const state = index === currentStep ? "active" : index < currentStep ? "done" : "";
+        return '<div class="progress-step ' + state + '"><span>' + (index + 1) + '</span>' + label + '</div>';
+      }).join("");
+    }
+
+    function renderSummary() {
+      const data = getFormData();
+      const rows = [
+        ["Website Type", data.websiteType],
+        ["Business", data.businessName],
+        ["Business Type", data.businessType],
+        ["Current Website", data.currentWebsite || "None provided"],
+        ["City/State", data.cityState],
+        ["Main Goal", data.mainGoal],
+        ["Services Needed", data.servicesNeeded.length ? data.servicesNeeded.join(", ") : "None selected"],
+        ["Budget Range", data.budgetRange],
+        ["Timeline", data.timeline],
+        ["Name", data.name],
+        ["Phone", data.phone],
+        ["Email", data.email],
+        ["Best Time", data.bestTime || "Not specified"],
+        ["Message", data.message || "No message"]
+      ];
+
+      summaryBox.innerHTML = rows.map(function (row) {
+        return '<div class="summary-item"><strong>' + row[0] + '</strong><span>' + (row[1] || "Not provided") + '</span></div>';
+      }).join("");
+    }
+
+    function showStep(index) {
+      steps.forEach(function (step, stepIndex) {
+        step.classList.toggle("active", stepIndex === index);
+      });
+
+      currentStep = index;
+      formError.classList.remove("show");
+      backBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
+      nextBtn.textContent = currentStep === steps.length - 1 ? "Submit Request" : "Next Step";
+
+      if (currentStep === steps.length - 1) {
+        renderSummary();
+      }
+
+      renderProgress();
+    }
+
+    function validateStep(index) {
+      const activeStep = steps[index];
+      const requiredFields = Array.from(activeStep.querySelectorAll("[required]"));
+
+      for (const field of requiredFields) {
+        if (field.type === "radio") {
+          const checked = startForm.querySelector('input[name="' + field.name + '"]:checked');
+          if (!checked) {
+            return false;
+          }
+        } else if (!field.checkValidity()) {
+          field.reportValidity();
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function setFormStatus(type, message) {
+      formError.textContent = message;
+      formError.classList.toggle("show", type === "error");
+      successMessage.textContent = message;
+      successMessage.classList.toggle("show", type === "success");
+    }
+
+    function buildLeadEmailBody(data) {
+      return [
+        "New website lead received.",
+        "",
+        "Name:",
+        data.name || "",
+        "",
+        "Phone:",
+        data.phone || "",
+        "",
+        "Email:",
+        data.email || "",
+        "",
+        "Business Name:",
+        data.businessName || "",
+        "",
+        "Business Type:",
+        data.businessType || "",
+        "",
+        "Message:",
+        data.message || "",
+        "",
+        "Additional Project Details:",
+        "Website Type: " + (data.websiteType || ""),
+        "Current Website: " + (data.currentWebsite || "None provided"),
+        "City/State: " + (data.cityState || ""),
+        "Main Goal: " + (data.mainGoal || ""),
+        "Services Needed: " + (data.servicesNeeded.length ? data.servicesNeeded.join(", ") : "None selected"),
+        "Budget Range: " + (data.budgetRange || ""),
+        "Timeline: " + (data.timeline || ""),
+        "Best Time to Contact: " + (data.bestTime || "Not specified")
+      ].join("\n");
+    }
+
+    async function submitLeadForm() {
+      const submittedData = getFormData();
+
+      if (WEB3FORMS_ACCESS_KEY === "PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE") {
+        setFormStatus("error", "Form email is not configured yet. Add your Web3Forms access key in index.html.");
+        return;
+      }
+
+      nextBtn.disabled = true;
+      backBtn.disabled = true;
+      nextBtn.textContent = "Sending...";
+      setFormStatus("", "");
+
+      const payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: "New Website Lead from JN Web Co",
+        from_name: "JN Web Co Website",
+        email: submittedData.email,
+        name: submittedData.name,
+        phone: submittedData.phone,
+        business_name: submittedData.businessName,
+        business_type: submittedData.businessType,
+        message: buildLeadEmailBody(submittedData)
+      };
+
+      try {
+        const response = await fetch(CONTACT_FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "The form could not be sent.");
+        }
+
+        console.log("JN Web Co request sent:", submittedData);
+        startForm.reset();
+        document.querySelectorAll(".form-step, .form-actions, .form-error").forEach(function (element) {
+          element.style.display = "none";
+        });
+        setFormStatus("success", "Thanks! Your request has been received. We'll reach out soon to talk about your website.");
+        progressList.innerHTML = '<div class="progress-step done"><span>&check;</span>Request received</div>';
+      } catch (error) {
+        setFormStatus("error", "Something went wrong while sending your request. Please try again or email jnwebco@gmail.com.");
+        console.error("JN Web Co form error:", error);
+        nextBtn.disabled = false;
+        backBtn.disabled = false;
+        nextBtn.textContent = "Submit Request";
+      }
+    }
+
+    backBtn.addEventListener("click", function () {
+      if (currentStep > 0) {
+        showStep(currentStep - 1);
+      }
+    });
+
+    startForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+    });
+
+    nextBtn.addEventListener("click", function () {
+      if (!validateStep(currentStep)) {
+        setFormStatus("error", "Please complete the required fields before moving forward.");
+        return;
+      }
+
+      if (currentStep < steps.length - 1) {
+        showStep(currentStep + 1);
+        return;
+      }
+
+      submitLeadForm();
+    });
+
+    showStep(0);
+  </script>
+</body>
+</html>
